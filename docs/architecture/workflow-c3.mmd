@@ -1,0 +1,11 @@
+flowchart LR
+  O[Operador arum_meta] --> D[Workflow Definition Validator]
+  D --> C[(Definicion inmutable)]
+  W[React bandeja / visor] --> A[Axum OIDC]
+  A --> U[Unit of Work / Scope]
+  U --> E[State Machine / Role / SoD / SLA]
+  E --> C
+  E --> F[Declarative Action Engine]
+  F --> R[(Dynamic Record)]
+  E --> I[(Workflow Instance / tarea)]
+  E --> V[(Workflow Event / auditoria)]

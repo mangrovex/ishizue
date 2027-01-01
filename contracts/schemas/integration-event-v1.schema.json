@@ -1,0 +1,16 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"Arumbral integration event v1",
+ "type":"object","additionalProperties":false,
+ "required":["version","id","tenant_id","company_id","kind","data"],
+ "properties":{
+   "version":{"const":1},"id":{"type":"string","minLength":1,"maxLength":200},
+   "tenant_id":{"type":"integer","minimum":1},"company_id":{"type":"integer","minimum":1},
+   "kind":{"enum":["sales.order.created.v1","workflow.transitioned.v1","workflow.escalated.v1"]},
+   "data":{"type":"object"}
+ },
+ "allOf":[
+  {"if":{"properties":{"kind":{"const":"sales.order.created.v1"}}},"then":{"properties":{"data":{"type":"object","required":["order_id"],"additionalProperties":false,"properties":{"order_id":{"type":"integer","minimum":1}}}}}},
+  {"if":{"properties":{"kind":{"enum":["workflow.transitioned.v1","workflow.escalated.v1"]}}},"then":{"properties":{"data":{"type":"object","required":["model","record_id","revision","transition","state"],"additionalProperties":false,"properties":{"model":{"type":"string","maxLength":64},"record_id":{"type":"integer","minimum":1},"revision":{"type":"integer","minimum":0},"transition":{"type":"string","maxLength":64},"state":{"type":"string","maxLength":64}}}}}}
+ ]
+}

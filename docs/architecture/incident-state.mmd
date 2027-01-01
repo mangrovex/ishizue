@@ -1,0 +1,7 @@
+stateDiagram-v2
+ [*] --> Open: recognized alert
+ Open --> Open: deduplicated report
+ Open --> Acknowledged: operator acknowledges
+ Acknowledged --> Acknowledged: deduplicated report
+ Acknowledged --> Resolved: operator confirms recovery
+ Resolved --> [*]

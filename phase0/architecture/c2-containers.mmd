@@ -1,0 +1,11 @@
+flowchart TB
+  U[Operador] -->|HTTPS| W[React Web]
+  W -->|REST JSON| API[API Rust / Axum]
+  W -->|OIDC| I[IdP]
+  API -->|Validar identidad| I
+  subgraph T[Red privada del despliegue]
+    API -->|SQLx / transacción| PG[(PostgreSQL)]
+    WK[Worker outbox opcional] --> PG
+  end
+  WK -.->|Futuro| MQ[RabbitMQ]
+  API -.->|Futuro| TMP[Temporal]

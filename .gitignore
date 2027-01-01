@@ -1,0 +1,25 @@
+/target/
+.idea/
+.env
+*.log
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env.local
+.env.*.local
+.ops/
+__pycache__/
+*.pyc
+release/
+.secrets/
+*.pem
+*.key
+.readiness/
+release-policy/images.lock.local.json
+
+http-client.private.env.json
+
+# Synthetic OIDC fixture used only by tests and static validation.
+!/apps/arum-api/tests/fixtures/TEST_ONLY_private.pem
+.DS_Store

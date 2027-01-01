@@ -1,0 +1,9 @@
+flowchart LR
+  O[Operador CLI arum_meta] --> V[Validador Catalog v1]
+  V --> C[(Catalogo JSONB inmutable)]
+  W[React Application Engine] --> A[Axum OIDC]
+  A --> U[Unit of Work / membresia]
+  U --> E[Declarative Engine / ACL / reglas]
+  E --> C
+  E --> R[(Registros JSONB / RLS)]
+  E --> T[(Auditoria de revision)]

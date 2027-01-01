@@ -1,0 +1,25 @@
+[package]
+name = "arum-integration"
+version = "0.10.0"
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+arum-security = { path = "../../crates/arum-security" }
+arum-ops = { path = "../../crates/arum-ops" }
+sqlx.workspace = true
+tokio = { version = "1", features = ["macros","rt-multi-thread","time","signal"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lapin = { version = "=4.13.1", default-features = false, features = ["default-runtime", "rustls--ring", "rustls-native-certs"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+arum-workflow = { path = "../../crates/arum-workflow" }
+arum-declarative = { path = "../../crates/arum-declarative" }
+
+[dev-dependencies]
+arum-persistence = { path = "../../crates/arum-persistence" }

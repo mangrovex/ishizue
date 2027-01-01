@@ -1,0 +1,11 @@
+flowchart LR
+  U[Browser] -->|TLS| RP[Reverse proxy]
+  subgraph Private[Red privada por cliente]
+    RP --> A[Rust API + static web]
+    A --> DB[(PostgreSQL non-owner)]
+    W[Outbox worker] --> DB
+    DB --> B[Backup cifrado]
+    A --> O[Telemetry collector]
+  end
+  A -->|HTTPS| IDP[OIDC]
+  CI[CI artefactos revisados] --> A

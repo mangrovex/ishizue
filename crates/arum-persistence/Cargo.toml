@@ -1,0 +1,17 @@
+[package]
+name = "arum-persistence"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+arum-security = { path = "../arum-security" }
+sqlx.workspace = true
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+arum-declarative = { path = "../arum-declarative" }
+serde = {version="1", features=["derive"]}
+arum-workflow = {path="../arum-workflow"}
+
+arum-foundation = { path = "../arum-foundation" }

@@ -1,0 +1,7 @@
+# Arumbral Core — Fase 1F
+Leer phase0/AGENTS.md, docs/AGENTS_FASE1E.md y precedentes, docs/FASE1F.md y OpenSpec. Solo laboratorio original, G1/G2 y licencia pendientes. No copiar Odoo/Axelor, modificar repos externos ni desplegar infraestructura real.
+- Mantener 0001–0004 inmutables; 0005 añade catálogo, registros, auditoría. No DDL generado, SQL dinámico, eval, expresiones libres, URL/HTML/script en metadatos. Una instalación v1 inmutable por tenant; publicación CLI operador, rol arum_meta, sin endpoint admin.
+- UoW OIDC verifica mapping, membresía y RLS. Proyectar campos antes de devolver catálogo o registros; deny-by-default para escritura/acción; reglas solo eq/gte, tipos escalares, límites. No confiar en ocultamiento UI. Roles de JWT no autorizan. Acciones escriben solo campos gestionados por servidor; operandos deben ser legibles por roles de acción.
+- ORM JSONB parametrizado, identidad scope/model/id, CAS y lock, auditoría atómica, no DELETE ni acceso SQL genérico. Campo ACL es frontera del proceso backend, no columna RLS independiente. No exponer credenciales DB.
+- Mantener vistas 1E y contratos REST; nuevo tab consume catálogo persistente proyectado. No ampliar permisos originales. Proteger OIDC y limpieza de scope; no persistir bearer.
+- Validar npm, Playwright, Rust, SQL y OpenSpec; no declarar pruebas no ejecutadas. Conservar lock npm real, no inventar Cargo.lock. Sin promoción hasta evidencias y revisión.

@@ -1,0 +1,2 @@
+# Metadata runtime
+Experimental draft F1C. Load explicit JSON/TOML packages, validate manifests and dependency graph, produce deterministic snapshot, persist tenant-scoped generations and activate via transactional CAS, support metadata-only rollback. FR REQ-08/10, security REQ-03/04/05, audit REQ-12. Non-goals: remote discovery, module code execution, physical schema changes, UI, OIDC, production and full ORM integration. 

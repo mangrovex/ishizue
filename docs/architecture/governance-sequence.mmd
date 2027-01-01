@@ -1,0 +1,18 @@
+sequenceDiagram
+ participant U as User
+ participant A as Axum
+ participant P as UnitOfWork
+ participant D as PostgreSQL
+ U->>A: signed access token + requested scope
+ A->>P: verified identity + typed operation
+ P->>D: begin; shared scope lock; membership
+ P->>D: read scoped restriction
+ alt denied or failed ABAC
+ P-->>A: deny / rollback
+ else allowed
+ P->>D: mutate under restrictive RLS
+ D->>D: audit trigger and outbox
+ P->>D: commit
+ P-->>A: result
+ end
+ Note over P,D: governor serializes with shared lock; replay reauthorizes

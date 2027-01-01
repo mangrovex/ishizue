@@ -1,0 +1,12 @@
+flowchart TD
+ S[Snapshot y locks revisados] --> V[Estática y unitarias]
+ V --> W[Web Playwright y Rust]
+ W --> L[Lab PostgreSQL RabbitMQ OTLP]
+ L --> R[Fault recovery y restore]
+ R --> B[SBOM y seguridad]
+ B --> G{Todos PASS y fuente igual}
+ G -->|No| F[Bloqueado: revisar evidencia]
+ G -->|Sí| C[Candidato técnico no firmado]
+ C --> H{Acta, firma y pruebas de aceptación}
+ H -->|Pendiente| F
+ H -->|Aprobada| P[Autorización humana separada]

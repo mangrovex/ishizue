@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> Discovered
+  Discovered --> Validated
+  Validated --> Planned
+  Planned --> Staged
+  Staged --> Active
+  Validated --> Failed: conflict
+  Planned --> Failed: migration invalid
+  Staged --> Failed: verification failed
+  Active --> Inactive: safe deactivation
+  Failed --> Discovered: corrected package

@@ -1,0 +1,11 @@
+flowchart LR
+ U[Supervisor / Seller / Viewer] --> G[Axum OIDC]
+ G --> S[Foundation service PgStore]
+ S --> D[arum-foundation: tipos y validación]
+ S --> W[UnitOfWork: scope y permisos]
+ W --> P[(PostgreSQL RLS FORCE)]
+ P --> L[(Governance ledger)]
+ P --> C[(Country profile)]
+ A[Auditor por scope] --> L
+ O[Operador privilegiado] --> T[(Tenant y company)]
+ T --> P

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "extends": "sales.quotation",
+  "contributor": "sales.approval_extension",
+  "fields": [
+    {
+      "id": "sales.approval_extension.review_note",
+      "type": "string",
+      "maxLength": 250,
+      "required": false,
+      "storage": "extension_json",
+      "classification": "internal"
+    }
+  ],
+  "validators": [
+    {
+      "id": "sales.approval_extension.validate_review",
+      "handler": "review_note_required_for_special_discount",
+      "phase": "validate"
+    }
+  ],
+  "actions": [
+    {
+      "id": "sales.approval_extension.review",
+      "handler": "review_quotation",
+      "permission": "quotation.review",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "quotation_id",
+          "expected_revision"
+        ],
+        "properties": {
+          "quotation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

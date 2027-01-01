@@ -1,0 +1,7 @@
+flowchart LR
+  U[Vendedor / supervisor] --> P[Plataforma empresarial Rust]
+  D[Desarrollador de módulos] --> P
+  A[Admin de plataforma] --> P
+  P --> I[Proveedor identidad OIDC]
+  E[Sistemas externos] <-->|API versionada| P
+  P -.-> F[Agentes IA futuros]

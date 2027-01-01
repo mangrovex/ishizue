@@ -1,0 +1,99 @@
+name: Arumbral CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  RUST_TOOLCHAIN: "1.92.0"
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/ishizue-python"
+          "$RUNNER_TEMP/ishizue-python/bin/pip" install PyYAML jsonschema
+          echo "$RUNNER_TEMP/ishizue-python/bin" >> "$GITHUB_PATH"
+      - run: python3 scripts/validate-2a.py && python3 -m unittest discover -s ops/tests -v
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component clippy && rustup default "$RUST_TOOLCHAIN"
+      - run: test -f Cargo.lock && cargo check --workspace --locked && cargo test --workspace --locked
+      - run: cargo clippy --workspace --locked --all-targets
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/arum-web
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - run: npm ci && npm run build
+      - run: npx playwright install --with-deps chromium && npm test
+  integration:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/ishizue-python"
+          "$RUNNER_TEMP/ishizue-python/bin/pip" install PyYAML jsonschema
+          echo "$RUNNER_TEMP/ishizue-python/bin" >> "$GITHUB_PATH"
+      - run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component clippy && rustup default "$RUST_TOOLCHAIN"
+      - run: cd apps/arum-web && npm ci && npx playwright install --with-deps chromium
+      - run: test -f Cargo.lock
+      - run: python3 ops/readiness.py --profile lab --confirm-disposable-lab
+      - if: always()
+        run: if [ -f .env ]; then docker compose -f compose.yaml -f compose.observability.yaml down -v; fi
+  release-gate:
+    # Manual only. Approved scanner toolchain must be provisioned on the runner;
+    # missing tool or digest lock blocks candidate. No production deploy.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    needs: [static,backend,web,integration]
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/ishizue-python"
+          "$RUNNER_TEMP/ishizue-python/bin/pip" install PyYAML jsonschema
+          echo "$RUNNER_TEMP/ishizue-python/bin" >> "$GITHUB_PATH"
+      - run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component clippy && rustup default "$RUST_TOOLCHAIN"
+      - run: cd apps/arum-web && npm ci --ignore-scripts && npx playwright install --with-deps chromium
+      - run: python3 ops/readiness.py --profile release --confirm-disposable-lab
+      - run: python3 ops/package_candidate.py "$(find .readiness -name summary.json -print -quit)"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-readiness-summary
+          path: .readiness/run-*/summary.json
+          include-hidden-files: true
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: arumbral-unsigned-candidate
+          path: |
+            release/*.zip
+            release/*.sha256
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: if [ -f .env ]; then docker compose -f compose.yaml -f compose.observability.yaml down -v; fi

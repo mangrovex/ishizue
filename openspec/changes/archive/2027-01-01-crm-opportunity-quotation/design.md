@@ -1,0 +1,7 @@
+## Diseño
+
+Una oportunidad contiene título, cliente, producto, cantidad entera y precio unitario USD en centavos. El vendedor propietario puede crear y convertir. Un vendedor consulta sus oportunidades. Supervisor y consulta pueden leer las de su empresa con `app.read`. El cliente y el producto se identifican por los IDs de los maestros ya aprovisionados. El servidor verifica que sigan activos al registrar y convertir. Los tipos de maestro están fijados en FK compuestas. No se cambia la administración de maestros.
+
+El POST de conversión recibe un ID de cotización y la revisión esperada. La UoW verifica `app.read`, `app.edit`, `quote.create` y `quote.read` y adquiere un lock de fila antes de consultar la vinculación. Si la oportunidad ya se convirtió, devolver el mismo resultado para el mismo ID y revisión original. Si el destinatario o la revisión difieren, devolver conflicto. La cotización usa el mismo método de inserción transaccional que el flujo de ventas. La cotización, el enlace y los eventos del ledger se escriben en el mismo commit. No se crean pedidos, aprobaciones ni actividades en la conversión.
+
+La migración añade RLS FORCE y permisos por operación. La tabla solo admite alta y una vinculación. El ledger registra IDs internos y revisión. Los handlers derivan actor y ámbito del principal OIDC y la ruta autorizada. El piloto tiene una línea, una sola conversión y valores enteros compatibles con JavaScript. El flujo no admite editar o eliminar oportunidades.

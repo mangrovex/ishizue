@@ -1,0 +1,12 @@
+# Tasks
+- [x] Draft PostgreSQL migrations, app/migrator roles and RLS.
+- [x] Author SQLx UoW, scoped queries and approval transaction.
+- [x] Author five PostgreSQL integration cases and local lab scripts.
+- [x] Run migrations on fresh PostgreSQL and rerun migrator; inspect role/catalog, grants, RLS and drift.
+- [x] Resolve Cargo dependencies and lockfile, compile and run the workspace and 1B tests; verify RustRover/Codex workflow.
+- [x] Run negative tests with app role, evaluate fmt and Clippy, and record the SBOM and dependency audit.
+- [x] Complete the technical security review and record the residual risks and restored-role evidence.
+- [x] Record acceptance of the documented residual risks for the experimental closure in the 1B/1C decision record.
+- [x] Perform a restore experiment in a new database.
+- [x] Review dependency license declarations and notice provenance for the experimental persistence scope.
+- [x] Record approval of the experimental 1B scope and the MIT licensing decision before closure.

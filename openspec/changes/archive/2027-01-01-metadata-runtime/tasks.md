@@ -1,0 +1,11 @@
+# Tasks
+- [x] Author sample manifests, schema and compiler (not compiled).
+- [x] Author SemVer resolution, collision/ref and additive guards.
+- [x] Author migration 0003, registry UoW, CAS/rollback, role bootstrap and CLI.
+- [x] Author compiler and PostgreSQL integration tests.
+- [x] Execute Cargo tests and SQLx migrations in a fresh local lab with 1C fixtures; capture output, migration hashes and lockfile.
+- [x] Verify RLS, transactional rollback, concurrency and policy drift; record the SBOM, advisory scan and license inventory.
+- [x] Review dependency license declarations, notice obligations and provenance for the metadata runtime and CLI.
+- [x] Record the MIT decision and track third-party notices for the final distribution in the release gate.
+- [x] Verify OpenSpec CLI strict validation.
+- [x] Record acceptance of the experimental 1C scope and its residual risks after 1B closure.

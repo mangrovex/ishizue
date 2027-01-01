@@ -1,0 +1,11 @@
+[module]
+id = "sales.approval_extension"
+version = "0.1.0"
+kernel = ">=0.1.0,<0.2.0"
+[dependencies]
+"sales.core" = ">=0.1.0,<0.2.0"
+[metadata]
+models = ["extension.json"]
+views = ["view-patch.json"]
+[capabilities]
+actions = ["sales.approval_extension.review"]

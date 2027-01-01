@@ -1,0 +1,14 @@
+flowchart TB
+  S[Application Shell] --> O[OIDC adapter]
+  S --> C[Contexto empresarial]
+  C --> A[API client tipado]
+  C --> R[Catalogo de modelos]
+  R --> V[Renderer de descriptores no persistentes]
+  C --> L[List renderer]
+  C --> F[Command form renderer]
+  J[View JSON allowlist] --> L
+  J --> F
+  L --> A
+  F --> A
+  R --> A
+  A --> G[Gateway REST]

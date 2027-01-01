@@ -1,0 +1,25 @@
+sequenceDiagram
+  participant C as Cliente
+  participant G as Gateway Axum
+  participant V as Verificador OIDC
+  participant U as Unit of Work
+  participant D as PostgreSQL RLS
+  C->>G: REST Bearer + tenant/company
+  G->>V: Verificar firma y claims
+  alt Token no valido
+    G-->>C: 401
+  else Token valido
+    V-->>G: issuer + subject
+    G->>U: Principal OIDC + scope solicitado
+    U->>D: BEGIN; GUC locales; resolver mapping y membership
+    alt No autorizado
+      U-->>G: Denied / rollback
+      G-->>C: 403
+    else Autorizado
+      U->>D: Ejecutar operacion parametrizada bajo RLS
+      D-->>U: Resultado
+      U->>D: COMMIT
+      U-->>G: DTO
+      G-->>C: JSON
+    end
+  end

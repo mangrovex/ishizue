@@ -1,0 +1,8 @@
+flowchart LR
+ U[Usuario ERP] --> API[Axum API y UoW]
+ API --> PG[(PostgreSQL dominio + Outbox + Inbox)]
+ W[Worker Rust por empresa] --> PG
+ W -->|AMQP confirm| MQ[(RabbitMQ quorum)]
+ MQ -->|Entrega + ACK post commit| W
+ MQ --> DLQ[(Dead Letter Queue)]
+ W -->|HTTPS HMAC opcional| R[Receptor autorizado]

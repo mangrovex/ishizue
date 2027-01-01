@@ -1,0 +1,27 @@
+erDiagram
+  TENANT ||--o{ COMPANY : contains
+  TENANT ||--o{ MEMBERSHIP : scopes
+  COMPANY ||--o{ MEMBERSHIP : authorizes
+  TENANT ||--o{ PARTNER : owns
+  COMPANY ||--o{ QUOTATION : owns
+  PARTNER ||--o{ QUOTATION : customer
+  QUOTATION ||--|{ QUOTE_LINE : contains
+  QUOTATION ||--o| SALES_ORDER : converts
+  COMPANY ||--o{ AUDIT_EVENT : logs
+  COMPANY ||--o{ OUTBOX_EVENT : emits
+  TENANT ||--o{ MODULE_INSTALLATION : enables
+  TENANT ||--o{ REGISTRY_GENERATION : versions
+  QUOTATION {
+    uuid id PK
+    uuid tenant_id FK
+    uuid company_id FK
+    string status
+    decimal total
+    bigint revision
+  }
+  SALES_ORDER {
+    uuid id PK
+    uuid quotation_id FK
+    uuid tenant_id
+    uuid company_id
+  }

@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant S as Supervisor
+ participant W as Worker
+ participant D as PostgreSQL
+ participant B as Broker
+ S->>W: start
+ W->>D: claim fenced lease
+ W->>B: publish
+ Note over W,B: timeout or ambiguous outcome
+ W-->>S: nonzero exit
+ S->>S: bounded exponential backoff with jitter
+ S->>W: restart
+ W->>D: claim expired lease after 60 s
+ W->>B: publish same event ID
+ Note over D,B: Inbox deduplicates, no repeated domain write

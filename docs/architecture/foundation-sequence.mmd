@@ -1,0 +1,18 @@
+sequenceDiagram
+ participant C as Client
+ participant A as Axum OIDC
+ participant U as UnitOfWork
+ participant P as PostgreSQL
+ C->>A: PATCH master expected_revision
+ A->>U: Verified principal and requested scope
+ U->>P: Begin / transaction-local scope / membership / permission
+ U->>P: SELECT scoped id + revision
+ U->>P: UPDATE id AND revision
+ P->>P: RLS / constraints / audit trigger
+ alt success
+ U->>P: COMMIT
+ U-->>C: 200 revised master
+ else stale or forbidden
+ U->>P: ROLLBACK
+ U-->>C: 403/404/409
+ end

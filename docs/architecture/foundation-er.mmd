@@ -1,0 +1,14 @@
+erDiagram
+ TENANT ||--o{ COMPANY : contains
+ COMPANY ||--o{ MEMBERSHIP : authorizes
+ COMPANY ||--o| COMPANY_PROFILE : describes
+ COMPANY ||--o{ BRANCH : owns
+ COMPANY ||--o{ PARTY : owns
+ COMPANY ||--o{ CATEGORY : owns
+ COMPANY ||--o{ UNIT : owns
+ COMPANY ||--o{ PRODUCT : owns
+ CATEGORY ||--o{ PRODUCT : classifies
+ UNIT ||--o{ PRODUCT : measures
+ COUNTRY_PROFILE ||--o{ PARTY : country
+ COUNTRY_PROFILE ||--o{ COMPANY_PROFILE : country
+ COUNTRY_PROFILE ||--o{ BRANCH : country

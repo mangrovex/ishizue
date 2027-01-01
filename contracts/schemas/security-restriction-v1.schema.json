@@ -1,0 +1,11 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"Arumbral Security Restriction v1",
+ "type":"object","additionalProperties":false,
+ "required":["actor_id","denied","approval_limit_minor"],
+ "properties":{
+  "actor_id":{"type":"integer","minimum":1,"maximum":9223372036854775807},
+  "denied":{"type":"array","maxItems":12,"uniqueItems":true,"items":{"enum":["quote.read","quote.create","quote.submit","quote.approve","metadata.read","app.read","app.create","app.edit","app.action","flow.read","flow.start","flow.step"]}},
+  "approval_limit_minor":{"type":["integer","null"],"minimum":1,"maximum":9223372036854775807}
+ }
+}

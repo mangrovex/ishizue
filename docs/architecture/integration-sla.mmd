@@ -1,0 +1,11 @@
+stateDiagram-v2
+ [*] --> Review
+ Review --> Approval: Supervisor 1
+ Approval --> Escalated: Automática si vencida
+ Approval --> Approved: Supervisor 2
+ Escalated --> Approved: Supervisor 2
+ Review --> Rejected: Rechazo
+ Approval --> Rejected: Rechazo
+ Escalated --> Rejected: Rechazo
+ Approved --> [*]
+ Rejected --> [*]

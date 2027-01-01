@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Arumbral metadata models v1",
+  "type": "object",
+  "required": ["schema_version"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "models": {"type":"array","maxItems":128,"items":{"$ref":"#/$defs/model"}},
+    "extensions": {"type":"array","maxItems":128,"items":{"$ref":"#/$defs/extension"}}
+  },
+  "$defs": {
+    "id": {"type":"string","maxLength":128,"pattern":"^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"},
+    "field": {
+      "type":"object","required":["id","kind"],"additionalProperties":false,
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},
+        "kind":{"enum":["text","integer","boolean","money_minor","relation"]},
+        "required":{"type":"boolean"},
+        "target":{"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]}
+      },
+      "allOf":[{"if":{"properties":{"kind":{"const":"relation"}}},"then":{"required":["target"],"properties":{"target":{"$ref":"#/$defs/id"}}},"else":{"properties":{"target":{"type":"null"}}}}]
+    },
+    "model":{"type":"object","required":["id","fields"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/id"},"fields":{"type":"array","maxItems":512,"items":{"$ref":"#/$defs/field"}}}},
+    "extension":{"type":"object","required":["model","fields"],"additionalProperties":false,"properties":{"model":{"$ref":"#/$defs/id"},"fields":{"type":"array","maxItems":512,"items":{"$ref":"#/$defs/field"}}}}
+  }
+}

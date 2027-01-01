@@ -1,0 +1,2 @@
+# Release 0.7.0
+Incremento acumulativo desde 1F. API y SPA 0.7.0, arum-workflow 0.7.0, kernel ABI 0.3.0, arum-declarative 0.6.0 intacto. 0006 aditiva, 0001–0005 inmutables. CLI install_workflow y seed explícito de segundo supervisor. Se amplía arum-persistence con módulo workflow y guardas contra bypass; verify-1c excluye workflow_lab hasta instalar definición. OpenAPI 1F histórico, contrato 1G y esquemas. No paquetes npm nuevos. Sin node_modules/dist, binarios o secretos operativos. Licencia F0 no resuelta.

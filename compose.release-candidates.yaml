@@ -1,0 +1,88 @@
+# Review overlay for a fresh OrbStack project.
+name: ishizue-release-lab
+
+services:
+  postgres:
+    image: "${ARUM_IMAGE_POSTGRES:?set the reviewed PostgreSQL 17 image digest}"
+    platform: linux/arm64
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    ports: !override
+      - "127.0.0.1:55445:5432"
+    volumes: !override
+      - candidate_pg:/var/lib/postgresql
+      - ./infra/postgres/init:/arum/bootstrap:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "arum"]
+
+  rabbitmq:
+    image: "${ARUM_IMAGE_RABBITMQ:?set the reviewed RabbitMQ image digest}"
+    platform: linux/arm64
+    hostname: rabbitmq
+    environment: !override
+      RABBITMQ_CONFIG_FILE: /etc/rabbitmq/arum-candidate.conf
+      ARUM_RABBIT_PASSWORD: "${ARUM_RABBIT_PASSWORD:?create fresh lab credentials}"
+    ports: !override
+      - "127.0.0.1:5685:5672"
+    volumes: !override
+      - candidate_rabbit:/var/lib/rabbitmq
+      - ./infra/rabbitmq/release-candidate.conf:/etc/rabbitmq/arum-candidate.conf:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+
+  otel:
+    image: "${ARUM_IMAGE_OTEL:?set the reviewed OpenTelemetry image digest}"
+    platform: linux/arm64
+    ports: !override
+      - "127.0.0.1:24318:4318"
+
+  jaeger:
+    image: "${ARUM_IMAGE_JAEGER:?set the reviewed Jaeger 2 image digest}"
+    platform: linux/arm64
+    environment: !reset {}
+    command: ["--config=/etc/jaeger/arum-candidate.yaml"]
+    ports: !override
+      - "127.0.0.1:36686:16686"
+    volumes:
+      - ./infra/observability/jaeger-v2.yaml:/etc/jaeger/arum-candidate.yaml:ro
+
+  prometheus:
+    image: "${ARUM_IMAGE_PROMETHEUS:?set the reviewed Prometheus image digest}"
+    platform: linux/arm64
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/var/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=1GB
+    ports: !override
+      - "127.0.0.1:29090:9090"
+    volumes: !override
+      - ./infra/observability/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/observability/alerts.yaml:/etc/prometheus/alerts.yml:ro
+      - candidate_prometheus:/var/prometheus
+
+  alertmanager:
+    image: "${ARUM_IMAGE_ALERTMANAGER:?set the reviewed Alertmanager image digest}"
+    platform: linux/arm64
+    ports: !override
+      - "127.0.0.1:29093:9093"
+    volumes: !override
+      - ./infra/observability/alertmanager.yaml:/etc/alertmanager/alertmanager.yml:ro
+      - candidate_alertmanager:/alertmanager
+
+  grafana:
+    image: "${ARUM_IMAGE_GRAFANA:?set the reviewed Grafana image digest}"
+    platform: linux/arm64
+    ports: !override
+      - "127.0.0.1:23000:3000"
+    volumes: !override
+      - ./infra/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - candidate_grafana:/var/lib/grafana
+
+volumes: !override
+  candidate_pg:
+  candidate_rabbit:
+  candidate_prometheus:
+  candidate_alertmanager:
+  candidate_grafana:

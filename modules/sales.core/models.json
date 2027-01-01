@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "models": [
+    {"id": "sales.quotation", "fields": [
+      {"id":"customer_ref","kind":"text","required":true},
+      {"id":"total_minor","kind":"money_minor","required":true},
+      {"id":"approved","kind":"boolean","required":true}
+    ]},
+    {"id": "sales.order", "fields": [
+      {"id":"quotation","kind":"relation","required":true,"target":"sales.quotation"}
+    ]}
+  ],
+  "extensions": []
+}

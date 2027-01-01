@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> PendingApproval: submit
+  PendingApproval --> Draft: reject with reason
+  PendingApproval --> Approved: approve and create order atomically
+  Draft --> Cancelled
+  PendingApproval --> Cancelled: authorized cancellation
+  Approved --> [*]
+  Cancelled --> [*]

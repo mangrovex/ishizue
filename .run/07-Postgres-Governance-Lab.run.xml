@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="07-Postgres-Governance-Lab" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
+    <option name="command" value="test -p arum-persistence --test governance_lab -- --ignored --test-threads=1" />
+    <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+    <option name="channel" value="DEFAULT" />
+    <envs />
+    <method v="2" />
+  </configuration>
+</component>

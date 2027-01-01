@@ -1,0 +1,55 @@
+# Local lab overlay. No external notification or remote deployment.
+services:
+  otel:
+    image: "${ARUM_IMAGE_OTEL:-otel/opentelemetry-collector-contrib:0.135.0}"
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./infra/observability/collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports: ["127.0.0.1:4318:4318"]
+    restart: on-failure:3
+    mem_limit: 384m
+  jaeger:
+    image: "${ARUM_IMAGE_JAEGER:-jaegertracing/all-in-one:1.76.0}"
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      MEMORY_MAX_TRACES: "10000"
+    ports: ["127.0.0.1:16686:16686"]
+    restart: on-failure:3
+    mem_limit: 384m
+  prometheus:
+    image: "${ARUM_IMAGE_PROMETHEUS:-prom/prometheus:v3.5.0}"
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.retention.time=7d","--storage.tsdb.retention.size=1GB"]
+    volumes:
+      - ./infra/observability/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/observability/alerts.yaml:/etc/prometheus/alerts.yml:ro
+      - arum_prom:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    restart: on-failure:3
+    mem_limit: 512m
+  alertmanager:
+    image: "${ARUM_IMAGE_ALERTMANAGER:-prom/alertmanager:v0.28.1}"
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml","--storage.path=/alertmanager"]
+    volumes:
+      - ./infra/observability/alertmanager.yaml:/etc/alertmanager/alertmanager.yml:ro
+      - arum_alert:/alertmanager
+    ports: ["127.0.0.1:9093:9093"]
+    restart: on-failure:3
+  grafana:
+    image: "${ARUM_IMAGE_GRAFANA:-grafana/grafana:12.1.1}"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${ARUM_GRAFANA_PASSWORD:?generate fresh .env}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+    volumes:
+      - ./infra/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - arum_grafana:/var/lib/grafana
+    ports: ["127.0.0.1:3000:3000"]
+    restart: on-failure:3
+volumes:
+  arum_prom:
+  arum_alert:
+  arum_grafana:

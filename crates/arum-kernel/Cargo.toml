@@ -1,0 +1,9 @@
+[package]
+name = "arum-kernel"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+arum-registry = { path = "../arum-registry" }

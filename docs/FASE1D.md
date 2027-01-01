@@ -1,0 +1,24 @@
+# Fase 1D — API Gateway
+Fecha de ingeniería: 31 diciembre 2026. Estado: implementación experimental, validación funcional pendiente.
+## Arquitectura
+Axum actúa como resource server, no como servidor de identidad. El cliente (React futuro u otro cliente REST) se autentica con un IdP; el gateway recibe access token. No hay login, sesión, refresh token ni UI en este incremento. El API versionado /api/v1 separa endpoints de comandos de lectura. Se desaconseja exponer el laboratorio a redes.
+## Seguridad
+1. Issuer configurado por operador, discovery HTTPS, igualdad exacta de issuer, JWKS mismo origen, sin redirects/propagación de proxy, tiempos de espera y tamaño máximo (256 KiB), hasta 64 claves. RS256 y RSA 2048–4096 bits (longitud de múltiplos de 8), kid único entre claves utilizables. Header reducido a alg/typ/kid.
+2. Access token estrictamente at+jwt o application/at+jwt, firma, exp, aud, iss, sub, iat, client_id, jti, nbf si existe. Sin tolerancia de reloj, duración hasta 1 hora. No aceptar ID tokens, HS256, tokens opacos ni parámetros JOSE no reconocidos. jti requerido pero sin detector de replay; el bearer es reutilizable hasta expiración. No se aplican scopes OAuth: autorización íntegramente en base de datos. Reloj sincronizado.
+3. Actualización de claves cada cinco minutos, bloqueo de lectura breve, caché caduca tras diez minutos desde última carga correcta; kid desconocido se rechaza hasta siguiente actualización. No introspección ni revocación inmediata del token. Rotar claves con solapamiento; el proveedor debe ser confiable. 
+4. Identidad (tenant solicitado, issuer, sub) -> actor interno mediante registro administrado. No autoalta. Path tenant y company no autorizan; la UoW verifica mapping activo y membresía activa en la misma transacción; seller crea/envía, supervisor aprueba, viewer consulta. RLS FORCE por scope y rol. Revocación efectiva para nuevas transacciones; carrera de revocación simultánea pendiente de diseño/test. Cada tenant puede vincular el mismo subject a su propio actor. Company membership no implica acceso a otro tenant.
+5. Rol arum_app lectura de mapping propio y generación activa solamente; arum_meta conserva publicación. La posesión de credenciales de DB permite establecer GUC: solo proceso backend confiable, no exponer SQL. Sin endpoints de administración de identidad. Separación de roles requiere pruebas en PostgreSQL.
+6. API no almacena bearer, no CORS, no cookies, loopback. Respuestas no-store y nosniff. Límite JSON 16 KiB. Errores de negocio genéricos Problem Details; los rechazos de extractores Axum pueden ser text/plain. Límites de tasa, tamaño de headers a nivel reverse proxy, timeouts de comandos, TLS/mTLS, tracing sin PII y readiness pendiente. 
+## Servicios y dominio
+- Crear y consultar cotización; enviar a revisión y aprobar con expected_revision. Aprobación conserva transacción 1B (orden, auditoría, outbox, idempotencia); reintentos con misma clave/actor/scope/solicitud devuelven misma orden. IDs int64 y montos USD en centavos, no floats. Para React se debe definir política de precisión JS (BigInt/serialización) antes de integración.
+- GET metadata models/model: exige membresía, devuelve generación/revisión y lista de modelos permitidos sales.quotation/sales.order. Campos de esos modelos son descriptores no confidenciales aprobados para publicación (incluidas extensiones); referencias a modelos no permitidos se ocultan. Verifica digest y formato, no publica snapshot bruto, historial, administración ni artefactos. No equivale a ACL de campo ni CRUD dinámico. Registro tenant-wide, no personalizado por compañía en esta fase.
+- No código legado externo; API comparte servicios de persistencia 1B y metamodelo 1C. Cargo workspace mantiene 0.3.0 por restricciones SemVer de los módulos; app y ZIP 0.4.0.
+## Gobernanza
+TOGAF BDAT: negocio = cotización/orden con segregación; datos = mapping, registry activo y empresa; aplicación = gateway/servicios; tecnología = Rust/Axum/SQLx/Postgres/IdP. KAIROS: G0 continuidad autorizada de alcance; G1/G2 pendientes de review y evidencia ejecutable; G3/G4 posteriores. ADKAR: awareness del valor de aislamiento, desire del piloto local, knowledge del flujo Bearer, ability via pruebas, reinforcement mediante gates y CI. OpenSpec: cambio api-gateway en curso; no archivar antes de validación.
+## Referencias técnicas
+- RFC 9068: https://www.rfc-editor.org/rfc/rfc9068.html
+- OIDC Discovery 1.0: https://openid.net/specs/openid-connect-discovery-1_0.html
+- Axum middleware: https://docs.rs/axum/latest/axum/middleware/fn.from_fn_with_state.html
+- jsonwebtoken 9.3.1: https://docs.rs/jsonwebtoken/9.3.1/jsonwebtoken/
+- Política RLS: https://www.postgresql.org/docs/17/ddl-rowsecurity.html
+Estas referencias orientan el diseño, no certifican compatibilidad ni seguridad del código.

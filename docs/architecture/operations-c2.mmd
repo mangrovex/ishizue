@@ -1,0 +1,14 @@
+flowchart LR
+ U[ERP Operator] --> API[Axum API]
+ API --> DB[(PostgreSQL)]
+ W[Integration Worker] --> DB
+ W --> R[(RabbitMQ)]
+ API -->|OTLP local| C[OpenTelemetry Collector]
+ W -->|OTLP local| C
+ C -->|Metrics exporter| P[Prometheus]
+ C -->|Traces| J[Jaeger]
+ P --> A[Alertmanager]
+ G[Grafana] --> P
+ U --> G
+ U --> A
+ U -->|Manual import and response| I[(Local Incident Ledger)]

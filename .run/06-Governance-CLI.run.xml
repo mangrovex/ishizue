@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="06-Governance-CLI" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
+    <option name="command" value="run -p arum-governance -- audit 0 25" />
+    <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+    <option name="channel" value="DEFAULT" />
+    <envs />
+    <method v="2" />
+  </configuration>
+</component>

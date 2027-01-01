@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "model": "sales.quotation",
+  "title": "Cotizaciones",
+  "create": [
+    {"key":"id","label":"Identificador","kind":"integer","required":true},
+    {"key":"qty","label":"Cantidad","kind":"integer","required":true},
+    {"key":"price_minor","label":"Precio unitario (USD)","kind":"money","required":true}
+  ],
+  "columns": [
+    {"key":"id","label":"Cotización","kind":"id"},
+    {"key":"status","label":"Estado","kind":"status"},
+    {"key":"total_minor","label":"Total","kind":"money"},
+    {"key":"revision","label":"Revisión","kind":"integer"}
+  ]
+}

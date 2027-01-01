@@ -1,0 +1,9 @@
+{
+  "postgres": "postgres:17",
+  "rabbitmq": "rabbitmq:4.1",
+  "otel": "otel/opentelemetry-collector-contrib:0.167.0",
+  "jaeger": "jaegertracing/all-in-one:1.76.0",
+  "prometheus": "prom/prometheus:v3.5.0",
+  "alertmanager": "prom/alertmanager:v0.28.1",
+  "grafana": "grafana/grafana:12.1.1"
+}

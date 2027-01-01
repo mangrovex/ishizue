@@ -1,0 +1,634 @@
+openapi: 3.1.0
+info:
+  title: Arumbral Core Gateway
+  version: 0.4.0
+  description: Experimental local API. Bearer access token from configured OIDC issuer;
+    tenant and company path is a requested scope, never an identity.
+servers:
+- url: http://127.0.0.1:8080
+  description: Loopback lab only; TLS required outside local lab
+paths:
+  /api/v1/tenants/{tenant_id}/companies/{company_id}/quotations:
+    parameters:
+    - &id002
+      name: tenant_id
+      in: path
+      required: true
+      schema: &id001
+        type: integer
+        format: int64
+        minimum: 1
+    - &id003
+      name: company_id
+      in: path
+      required: true
+      schema: *id001
+    post:
+      operationId: createQuotation
+      summary: Create draft quotation
+      security:
+      - oidc: []
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+        '401':
+          description: Invalid or missing access token
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+                example: Bearer
+        '403':
+          description: No membership or role denied
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: State, revision or idempotency conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Invalid business input
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            text/plain:
+              schema:
+                type: string
+        '503':
+          description: Database or registry unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '400':
+          description: Malformed path or JSON
+        '413':
+          description: Body limit exceeded
+        '415':
+          description: Unsupported content type
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Create'
+  /api/v1/tenants/{tenant_id}/companies/{company_id}/quotations/{id}:
+    parameters:
+    - *id002
+    - *id003
+    - name: id
+      in: path
+      required: true
+      schema: *id001
+    get:
+      operationId: readQuotation
+      summary: Read quotation in scope
+      security:
+      - oidc: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+        '401':
+          description: Invalid or missing access token
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+                example: Bearer
+        '403':
+          description: No membership or role denied
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: State, revision or idempotency conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Invalid business input
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            text/plain:
+              schema:
+                type: string
+        '503':
+          description: Database or registry unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '400':
+          description: Malformed path or JSON
+        '413':
+          description: Body limit exceeded
+        '415':
+          description: Unsupported content type
+  /api/v1/tenants/{tenant_id}/companies/{company_id}/quotations/{id}/submit:
+    parameters:
+    - *id002
+    - *id003
+    - name: id
+      in: path
+      required: true
+      schema: *id001
+    post:
+      operationId: submitQuotation
+      summary: Submit draft with expected revision
+      security:
+      - oidc: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+        '401':
+          description: Invalid or missing access token
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+                example: Bearer
+        '403':
+          description: No membership or role denied
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: State, revision or idempotency conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Invalid business input
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            text/plain:
+              schema:
+                type: string
+        '503':
+          description: Database or registry unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '400':
+          description: Malformed path or JSON
+        '413':
+          description: Body limit exceeded
+        '415':
+          description: Unsupported content type
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Revision'
+  /api/v1/tenants/{tenant_id}/companies/{company_id}/quotations/{id}/approve:
+    parameters:
+    - *id002
+    - *id003
+    - name: id
+      in: path
+      required: true
+      schema: *id001
+    post:
+      operationId: approveQuotation
+      summary: Approve and create order atomically; replay returns same order
+      security:
+      - oidc: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          description: Invalid or missing access token
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+                example: Bearer
+        '403':
+          description: No membership or role denied
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: State, revision or idempotency conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Invalid business input
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            text/plain:
+              schema:
+                type: string
+        '503':
+          description: Database or registry unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '400':
+          description: Malformed path or JSON
+        '413':
+          description: Body limit exceeded
+        '415':
+          description: Unsupported content type
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Revision'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[a-zA-Z0-9_.-]+$
+  /api/v1/tenants/{tenant_id}/companies/{company_id}/metadata/models:
+    parameters:
+    - *id002
+    - *id003
+    get:
+      operationId: listModels
+      summary: List permitted active model descriptors
+      security:
+      - oidc: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Models'
+        '401':
+          description: Invalid or missing access token
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+                example: Bearer
+        '403':
+          description: No membership or role denied
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: State, revision or idempotency conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Invalid business input
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            text/plain:
+              schema:
+                type: string
+        '503':
+          description: Database or registry unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '400':
+          description: Malformed path or JSON
+        '413':
+          description: Body limit exceeded
+        '415':
+          description: Unsupported content type
+  /api/v1/tenants/{tenant_id}/companies/{company_id}/metadata/models/{model_id}:
+    parameters:
+    - *id002
+    - *id003
+    - name: model_id
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+        - sales.quotation
+        - sales.order
+    get:
+      operationId: getModel
+      summary: Read declarative descriptor, not physical schema
+      security:
+      - oidc: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Model'
+        '401':
+          description: Invalid or missing access token
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+                example: Bearer
+        '403':
+          description: No membership or role denied
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: State, revision or idempotency conflict
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Invalid business input
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+            text/plain:
+              schema:
+                type: string
+        '503':
+          description: Database or registry unavailable
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '400':
+          description: Malformed path or JSON
+        '413':
+          description: Body limit exceeded
+        '415':
+          description: Unsupported content type
+  /health/live:
+    get:
+      operationId: liveness
+      security: []
+      responses:
+        '200':
+          description: Process alive
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+                    const: alive
+                additionalProperties: false
+  /openapi.yaml:
+    get:
+      operationId: openApi
+      security: []
+      responses:
+        '200':
+          description: Static versioned contract
+          content:
+            application/yaml:
+              schema:
+                type: string
+components:
+  securitySchemes:
+    oidc:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: RFC 9068 access token from configured OIDC discovery; exact issuer
+        and audience, RS256. Do not send ID token.
+  schemas:
+    Create:
+      type: object
+      required:
+      - id
+      - qty
+      - price_minor
+      properties:
+        id: *id001
+        qty: *id001
+        price_minor: *id001
+      additionalProperties: false
+    Revision:
+      type: object
+      required:
+      - expected_revision
+      properties:
+        expected_revision: &id004
+          type: integer
+          format: int64
+          minimum: 0
+      additionalProperties: false
+    Quote:
+      type: object
+      required:
+      - id
+      - total_minor
+      - currency
+      - revision
+      - status
+      properties:
+        id: *id001
+        total_minor: *id001
+        currency:
+          type: string
+          const: USD
+        revision: *id004
+        status:
+          type: string
+          enum:
+          - draft
+          - pending
+          - approved
+      additionalProperties: false
+    Order:
+      type: object
+      required:
+      - id
+      - quotation_id
+      - total_minor
+      - currency
+      properties:
+        id: *id001
+        quotation_id: *id001
+        total_minor: *id001
+        currency:
+          type: string
+          const: USD
+      additionalProperties: false
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      - status
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+      additionalProperties: false
+    Models:
+      type: object
+      required:
+      - generation
+      - revision
+      - models
+      properties:
+        generation: *id001
+        revision: *id001
+        models:
+          type: array
+          items:
+            type: string
+      additionalProperties: false
+    Model:
+      type: object
+      required:
+      - generation
+      - revision
+      - id
+      - fields
+      properties:
+        generation: *id001
+        revision: *id001
+        id:
+          type: string
+        fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/Field'
+      additionalProperties: false
+    Field:
+      type: object
+      required:
+      - id
+      - kind
+      - required
+      - target
+      - storage
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          enum:
+          - text
+          - integer
+          - boolean
+          - money_minor
+          - relation
+        required:
+          type: boolean
+        target:
+          type:
+          - string
+          - 'null'
+        storage:
+          type: string
+          const: descriptor_only
+      additionalProperties: false

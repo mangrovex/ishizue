@@ -1,0 +1,9 @@
+[package]
+name = "arum-security"
+version = "0.10.0"
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+libc = "0.2"

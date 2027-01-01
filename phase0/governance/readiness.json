@@ -1,0 +1,115 @@
+{
+  "as_of": "2026-12-31",
+  "gates": [
+    {
+      "id": "G-01",
+      "dimension": "scope",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "PO",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-02",
+      "dimension": "e2e",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "QA",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-03",
+      "dimension": "uat",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "PO",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-04",
+      "dimension": "migration",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "DBA",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-05",
+      "dimension": "security",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "Security",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-06",
+      "dimension": "continuity",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "Ops",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-07",
+      "dimension": "integration",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "Backend",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-08",
+      "dimension": "training",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "PO",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-09",
+      "dimension": "cutover",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "Ops",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-10",
+      "dimension": "monitoring",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "Ops",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    },
+    {
+      "id": "G-11",
+      "dimension": "sponsor",
+      "critical": true,
+      "status": "unknown",
+      "evidence": "",
+      "owner": "Sponsor",
+      "waiver_approved": false,
+      "waiver_expiry": ""
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Platform Operations & Reliability (1I)
+Necesidad: pasar del piloto de eventos 1H a un Core operable y diagnosticable. Incorporar telemetría estándar, indicadores, alertas, registro de incidentes, resiliencia y CI/CD.
+MUST: instrumentación Rust opt-in; pipeline OTLP→Collector→Prometheus/Jaeger; Grafana provisionado; health ready; incidentes deduplicados y auditados localmente; reinicio acotado; gate CI y candidato manual. SHOULD: pruebas de fallo, SLO y runbook. Fuera del alcance: producción, HA, notificaciones externas, replay administrativo y remediación automática; la persistencia de incidentes es local SQLite sin acceso a ERP.

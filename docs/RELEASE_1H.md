@@ -1,0 +1,2 @@
+# Release 0.8.0
+Basada en ZIP Fase1G v0.7.0 SHA256 3be431ad27146f5c00f50b3f778b21859f606233ee27a8e3bf7367480a588c3c. Incremento acumulativo. Worker nuevo 0.8.0, API/SPA permanecen 0.7.0, workspace mantiene ABI de anteriores. Migración 0007, contratos y especificación, RabbitMQ local, prueba de worker y smoke, sin credenciales, node_modules, dist, binarios o infraestructura real. Licencia no resuelta. Consultar VALIDACION_1H.md.

@@ -1,0 +1,38 @@
+groups:
+  - name: arumbral-lab
+    rules:
+      - alert: CollectorUnavailable
+        expr: up{job="arum-otel"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Collector scrape unavailable"}
+      - alert: ApiHeartbeatMissing
+        expr: (time() - arum_progress_unixtime{service_name="arum-api"} > 60) or absent(arum_progress_unixtime{service_name="arum-api"})
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "API heartbeat absent or stale"}
+      - alert: WorkerHeartbeatMissing
+        expr: (time() - arum_progress_unixtime{service_name="arum-integration"} > 60) or absent(arum_progress_unixtime{service_name="arum-integration"})
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Worker heartbeat absent or stale"}
+      - alert: ApiNotReady
+        expr: arum_ready{service_name="arum-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "API readiness failed"}
+      - alert: OutboxDead
+        expr: arum_outbox_dead > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "Outbox terminal rows require inspection"}
+      - alert: OutboxBacklog
+        expr: arum_outbox_backlog > 100
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Outbox backlog above pilot threshold"}
+      - alert: ApiHighErrorRate
+        expr: (sum(rate(arum_operations_total{operation="http",outcome="error"}[5m])) / clamp_min(sum(rate(arum_operations_total{operation="http"}[5m])), 0.001) > 0.05) and (sum(increase(arum_operations_total{operation="http"}[5m])) >= 20)
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "HTTP 5xx above pilot threshold"}

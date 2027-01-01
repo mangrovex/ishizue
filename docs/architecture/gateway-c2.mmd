@@ -1,0 +1,9 @@
+flowchart LR
+  U[Cliente futuro React / REST] -->|Autorizacion del usuario| I[IdP OIDC confiable]
+  I -->|Access token| U
+  U -->|REST Bearer| A[Axum API Gateway]
+  A -->|Discovery HTTPS / JWKS| I
+  A -->|Principal verificado + scope| P[PgStore / Unit of Work]
+  P -->|SQLx arum_app / RLS| D[(PostgreSQL)]
+  M[CLI Metadata arum_meta] -->|Publicacion administrativa| D
+  O[Operador autorizado] -->|Vincula issuer y subject| D

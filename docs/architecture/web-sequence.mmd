@@ -1,0 +1,23 @@
+sequenceDiagram
+  participant U as Usuario
+  participant W as Cliente React
+  participant I as IdP
+  participant G as Gateway
+  participant P as PostgreSQL
+  U->>W: Iniciar sesion
+  W->>I: Authorization Code + PKCE S256
+  I-->>W: Callback con code y state
+  W->>I: Token exchange con verifier
+  I-->>W: Access token
+  U->>W: Tenant / empresa
+  W->>G: GET quotations?after=0&limit=25
+  G->>P: UoW identidad, membership, RLS
+  alt Denegado
+    G-->>W: 403
+    W-->>U: Contexto vacio
+  else Autorizado
+    G-->>W: Lista y rol
+    W->>G: GET metadata/models
+    G-->>W: Generacion y modelos activos
+    W-->>U: Vista y comandos permitidos por UX
+  end

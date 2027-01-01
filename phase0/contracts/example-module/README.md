@@ -1,0 +1,2 @@
+# Non-executable example
+Original draft syntax illustrating a field, validator, registered command and view patch, not Axelor/Odoo schema. Handler names are placeholders, no Rust handlers exist. Base manifest, base model and UI node must exist in future registry; validator may only validate, not write elsewhere. All actions and fields are authorized server-side. Checksums/signature and migration metadata to be defined in G2.

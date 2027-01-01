@@ -1,0 +1,16 @@
+{
+ "version":1,
+ "menus":[{"label":"Solicitudes operativas","model":"operations.request"}],
+ "models":{"operations.request":{
+  "label":"Solicitudes operativas","create":["seller"],"edit":["seller"],
+  "fields":{
+   "title":{"label":"Asunto","kind":"text","required":true,"read":["seller","supervisor","viewer"],"write":["seller"]},
+   "units":{"label":"Unidades","kind":"integer","required":true,"read":["seller","supervisor","viewer"],"write":["seller"],"min":1,"max":10000},
+   "cost_minor":{"label":"Costo en centavos USD","kind":"money_minor","required":true,"read":["seller","supervisor"],"write":["seller"],"min":0,"max":100000000},
+   "internal_note":{"label":"Nota interna","kind":"text","required":false,"read":["supervisor"],"write":[],"default":"Revisión interna"},
+   "confirmed":{"label":"Confirmada","kind":"boolean","required":true,"read":["seller","supervisor","viewer"],"write":[],"default":false}
+  },
+  "view":{"form":["title","units","cost_minor","internal_note","confirmed"],"list":["title","units","cost_minor","confirmed"]},
+  "actions":{"confirm":{"label":"Confirmar solicitud","roles":["supervisor"],"when":[{"op":"eq","field":"confirmed","value":false},{"op":"gte","field":"units","value":1}],"set":{"confirmed":true}}}
+ }}
+}

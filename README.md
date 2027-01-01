@@ -5,7 +5,7 @@ Español Latinoamérica: https://mangrovex.github.io/ishizue/es-419/
 
 Static bilingual documentation for the original Rust ERP framework, through Phase 2A (development snapshot 0.12.0). Research, architecture, business foundation, security and engineering, and roadmap are available in both languages. Former implementation identifiers are historical; the project identity is Ishizue.
 
-This repository is the **project website**, not the ERP source code or a production release. The ERP project code is licensed under MIT. Production acceptance remains pending. Do not add credentials, private logs, test keys, binary artifacts or real customer data.
+This repository contains the public website and the experimental Rust source for Ishizue Core. See the [Core workspace guide](docs/CORE.md). Core is licensed under MIT. Production acceptance remains pending. Keep credentials, private logs, binary artifacts and real customer data out of the repository.
 
 ## Maintenance
 

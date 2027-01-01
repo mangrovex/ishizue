@@ -1,0 +1,16 @@
+flowchart TB
+  H[HTTP dispatcher] --> C[Execution context]
+  C --> P[Policy engine]
+  C --> R[Registry snapshot]
+  H --> A[Action service]
+  A --> P
+  A --> D[Business modules]
+  D --> U[Unit of work]
+  U --> Q[Scoped persistence]
+  U --> O[Audit / outbox]
+  Q --> DB[(PostgreSQL)]
+  O --> DB
+  M[Module planner] --> R
+  M --> V[Metadata compiler]
+  V --> R
+  R --> Q

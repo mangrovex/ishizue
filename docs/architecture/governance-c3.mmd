@@ -1,0 +1,14 @@
+flowchart LR
+ U[OIDC user] --> API[Axum Gateway]
+ API --> UOW[Unit of Work]
+ UOW --> P[Typed permission and baseline RBAC]
+ P --> R[Scoped deny overlay]
+ R --> A[ABAC ownership and limit]
+ A --> ACL[Model field ACL and workflow SoD]
+ ACL --> PG[(PostgreSQL RLS)]
+ G[Governor scoped login] --> R
+ PG -->|Atomic trigger| L[(Governance ledger)]
+ W[Worker fixed scope] --> PG
+ O[Auditor read-only scoped login] --> L
+ S[Private env or secret file] --> API
+ S --> W

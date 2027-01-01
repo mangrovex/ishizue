@@ -1,0 +1,37 @@
+classDiagram
+  class RequestContext {
+    actor_id
+    tenant_id
+    company_scope
+    generation
+  }
+  class RegistrySnapshot {
+    resolve_model()
+    resolve_action()
+    resolve_view()
+  }
+  class PolicyPort {
+    <<interface>>
+    authorize()
+    visible_fields()
+    scoped_filter()
+  }
+  class UnitOfWork {
+    <<interface>>
+    commit()
+    rollback()
+  }
+  class ActionHandler {
+    <<interface>>
+    execute()
+  }
+  class RecordRepository {
+    <<interface>>
+    load()
+    save_with_revision()
+  }
+  ActionHandler --> RequestContext
+  ActionHandler --> RegistrySnapshot
+  ActionHandler --> PolicyPort
+  ActionHandler --> UnitOfWork
+  UnitOfWork --> RecordRepository

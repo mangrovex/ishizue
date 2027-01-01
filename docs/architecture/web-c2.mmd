@@ -1,0 +1,9 @@
+flowchart LR
+  U[Usuario] --> W[SPA React TypeScript]
+  W <-->|Code + PKCE| I[IdP autorizado]
+  W -->|REST / Bearer| P[Proxy same-origin]
+  P --> A[Gateway Axum]
+  A -->|Principal y scope| S[Servicios SQLx UoW]
+  S -->|RLS| D[(PostgreSQL)]
+  R[Module Manager] --> D
+  J[Descriptor JSON local revisado] --> W

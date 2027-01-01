@@ -1,0 +1,2 @@
+# Design
+arum-metadata registry + persistence; arum-meta-cli lab only. Descriptor JSON v1 and TOML manifests; Serde, SemVer, DAG, sorted maps, SHA-256. PostgreSQL 0003 applies 5 metadata tables with separate arum_meta role and FORCE RLS, catalog immutable, generation JSONB and pointer revision CAS with audit in UoW. No migration reset or uninstall. Prior ADR-004/005/007 remain proposals. See docs/FASE1C.md for security limits, generation and rollback semantics.

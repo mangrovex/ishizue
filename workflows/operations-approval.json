@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "model": "operations.request",
+  "label": "Aprobación operativa",
+  "initial": "review",
+  "start_role": "seller",
+  "start_when": {
+    "confirmed": false
+  },
+  "states": {
+    "review": {
+      "label": "Revisión inicial",
+      "task_role": "supervisor",
+      "sla_seconds": 7200
+    },
+    "approval": {
+      "label": "Segunda aprobación",
+      "task_role": "supervisor",
+      "sla_seconds": 14400
+    },
+    "escalated": {
+      "label": "Aprobación escalada",
+      "task_role": "supervisor",
+      "sla_seconds": 3600
+    },
+    "approved": {
+      "label": "Aprobada",
+      "task_role": null,
+      "sla_seconds": null
+    },
+    "rejected": {
+      "label": "Rechazada",
+      "task_role": null,
+      "sla_seconds": null
+    }
+  },
+  "transitions": {
+    "review_ok": {
+      "label": "Validar revisión",
+      "from": "review",
+      "to": "approval",
+      "role": "supervisor",
+      "different_from": [
+        "start"
+      ]
+    },
+    "reject_review": {
+      "label": "Rechazar en revisión",
+      "from": "review",
+      "to": "rejected",
+      "role": "supervisor",
+      "different_from": [
+        "start"
+      ]
+    },
+    "approve": {
+      "label": "Aprobar solicitud",
+      "from": "approval",
+      "to": "approved",
+      "role": "supervisor",
+      "different_from": [
+        "start",
+        "review_ok"
+      ],
+      "application_action": "confirm"
+    },
+    "reject_approval": {
+      "label": "Rechazar solicitud",
+      "from": "approval",
+      "to": "rejected",
+      "role": "supervisor",
+      "different_from": [
+        "start",
+        "review_ok"
+      ]
+    },
+    "escalate": {
+      "label": "Escalar por plazo vencido",
+      "from": "approval",
+      "to": "escalated",
+      "role": "supervisor",
+      "overdue_only": true,
+      "automatic": true
+    },
+    "approve_escalated": {
+      "label": "Aprobar escalada",
+      "from": "escalated",
+      "to": "approved",
+      "role": "supervisor",
+      "different_from": [
+        "start",
+        "review_ok"
+      ],
+      "application_action": "confirm"
+    },
+    "reject_escalated": {
+      "label": "Rechazar escalada",
+      "from": "escalated",
+      "to": "rejected",
+      "role": "supervisor",
+      "different_from": [
+        "start",
+        "review_ok"
+      ]
+    }
+  }
+}

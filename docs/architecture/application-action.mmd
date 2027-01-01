@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant W as Cliente
+ participant A as Gateway
+ participant U as UoW
+ participant E as Engine
+ participant D as PostgreSQL
+ W->>A: action + expected_revision
+ A->>U: Principal OIDC y scope
+ U->>D: Resolver membresia y catalogo
+ U->>D: Lock fila RLS
+ U->>E: Validar ACL y condiciones
+ E-->>U: Data validada / error
+ U->>D: CAS + audit en una transaccion
+ U-->>W: Proyeccion autorizada

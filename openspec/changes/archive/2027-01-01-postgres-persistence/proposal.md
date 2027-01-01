@@ -1,0 +1,2 @@
+# PostgreSQL persistence
+Estado: incremento experimental no aceptado. Incorporar adapter SQLx, UoW, migraciones, rol separado y RLS multiempresa sobre Fase 1A. No modificar fuentes de 1A. REQ-03/04/05/06/10/11/12/13 de F0 parcialmente abordados; no cerrar requisitos sin evidencia. Fuera: producción, API/OIDC, parser metadata, contabilidad, RLS de mesas futuras, worker broker, restore de producción.

@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> review: vendedor inicia
+  review --> approval: supervisor 1 valida
+  review --> rejected: rechazar
+  approval --> approved: supervisor 2 aprueba
+  approval --> rejected: supervisor 2 rechaza
+  approval --> escalated: plazo vencido
+  escalated --> approved: supervisor distinto del revisor
+  escalated --> rejected: supervisor distinto del revisor
+  approved --> [*]
+  rejected --> [*]

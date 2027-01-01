@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "extends": "sales.quotation.form",
+  "contributor": "sales.approval_extension",
+  "patches": [
+    {
+      "op": "add_after",
+      "target": "quotation.customer",
+      "node": {
+        "id": "quotation.review_note",
+        "widget": "textarea",
+        "field": "sales.approval_extension.review_note",
+        "labelKey": "sales.review_note"
+      }
+    }
+  ]
+}

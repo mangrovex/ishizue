@@ -1,0 +1,2 @@
+# Release 0.5.0
+Base acumulativa Fase 1D. Aumenta versión arum-api y contrato a 0.5.0, kernel y modules permanecen 0.3.0. Nuevo apps/arum-web; el adapter añade list_quotations con UoW existente, sin migraciones nuevas. Prueba pagination_lab y extensión a test de gateway. Nuevo laboratorio puerto 55435 y proyecto Compose separado. Preserve las cuatro migraciones y módulos. Histórico README/AGENTS 1D guardado, OpenAPI 1D conservado. No se cambia decisión de licenciamiento F0; no distribuir comercialmente sin revisión. 

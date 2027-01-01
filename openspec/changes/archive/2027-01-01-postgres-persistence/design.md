@@ -1,0 +1,2 @@
+# Design
+PostgreSQL 17 lab; SQLx 0.8.6; UoW privado y contexto transaccional desde sujeto sintético y membership existente. Composite scope keys, FORCE RLS, grants por operación, rol migrador no runtime. Approve serializado por lock transaccional, CAS, idempotency scoped, FK/unique y atomic commit. Audit/outbox append-only para app. Consultar docs/FASE1B.md para límites, migración/rollback y riesgo GUC. No trasladar fixture identity a HTTP. Sin ejecución comprobada.

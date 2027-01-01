@@ -1,0 +1,22 @@
+sequenceDiagram
+ participant API
+ participant DB as PostgreSQL
+ participant W as Worker
+ participant MQ as RabbitMQ
+ participant H as Receptor HTTPS
+ API->>DB: BEGIN + dominio + trigger outbox
+ API->>DB: COMMIT
+ W->>DB: Claim lease/token
+ W->>MQ: Publish persistent mandatory
+ MQ-->>W: Publisher confirm
+ W->>DB: Mark sent con token
+ MQ->>W: Delivery
+ W->>DB: Check body + Inbox + job (COMMIT)
+ W-->>MQ: ACK
+ opt webhook habilitado
+ W->>DB: Claim job
+ W->>H: POST HMAC + ID
+ H-->>W: 2xx
+ W->>DB: Mark sent con token
+ end
+ Note over W,MQ: confirm incierto puede duplicar; Inbox deduplica

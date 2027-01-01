@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor S as Supervisor
+  participant A as API
+  participant P as Policy
+  participant D as Domain
+  participant DB as PostgreSQL
+  S->>A: approve + revision + idempotency key
+  A->>P: identity / scope / command
+  P-->>A: decision
+  A->>DB: begin + set context
+  A->>D: validate and execute
+  D->>DB: scoped read + revision compare
+  D->>P: record authorization
+  D->>DB: order, audit, outbox, idempotency
+  alt all checks pass
+    A->>DB: commit
+    A-->>S: order reference
+  else denied or conflict
+    A->>DB: rollback
+    A-->>S: problem response
+  end

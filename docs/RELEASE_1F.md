@@ -1,0 +1,2 @@
+# Release 0.6.0
+Base acumulativa Fase 1E. API y SPA 0.6.0; kernel 0.3.0; arum-declarative 0.6.0. Cinco migraciones; 0001–0004 intactas, 0005 aditiva. Nuevo catálogo, ORM genérico y CLI install_application; nuevo tab React y seis operaciones REST; OpenAPI 1E histórico. Se adapta validador histórico al crecimiento de rutas. Lock npm conserva versiones resueltas, solo cambia versión raíz. Sin nuevas dependencias npm. No contiene node_modules, dist ni ejecutables. No licencia nova; revisar decisión de F0 y dependencias.
