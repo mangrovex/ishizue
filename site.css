@@ -71,3 +71,7 @@ h1,h2,h3,p,ul,ol,figure{margin-block-start:0}h1,h2{font-family:"Mangrovex",syste
     content: "↓" / "";
   }
 }
+
+.tool-list { margin-block: 1rem; }
+.tool-list dt { color: var(--green); font-weight: 800; }
+.tool-list dd { margin: .25rem 0 1rem; }
