@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f3ea;
+  --ink: #182924;
+  --muted: #4a6057;
+  --green: #13473c;
+  --line: #ccd1c2;
+  font-family: system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible { outline: 3px solid #2f7462; outline-offset: 4px; }
+.wrap { width: min(1160px, calc(100% - 2.5rem)); margin-inline: auto; }
+header, footer { border-block-end: 1px solid var(--line); }
+nav, footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding-block: 1rem; }
+.brand { margin-inline-end: auto; font-family: Georgia, serif; font-size: 1.7rem; font-weight: bold; text-decoration: none; }
+.languages { display: flex; gap: .7rem; }
+.languages [aria-current] { font-weight: 700; }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(4rem, 10vw, 8rem); }
+h1, h2 { margin: 0; font: 500 clamp(2.4rem, 5vw, 5rem)/1.02 Georgia, serif; letter-spacing: -.04em; }
+h2 { font-size: clamp(2rem, 3.5vw, 3.4rem); }
+p { line-height: 1.65; }
+.hero p { color: var(--muted); max-width: 42ch; font-size: 1.14rem; margin-block: 1.5rem; }
+.button { display: inline-block; padding: .82rem 1.1rem; border-radius: .25rem; background: var(--green); color: white; font-weight: 650; text-decoration: none; }
+.diagram { background: #153b32; color: #f7f4e9; padding: clamp(1.2rem, 4vw, 2.5rem); border-radius: .35rem; box-shadow: 10px 10px 0 #d9e1ce; }
+.diagram figcaption { font-size: .85rem; padding-block-end: .8rem; }
+.diagram ol { display: grid; gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.diagram li { border-block-start: 1px solid #6d8e7b; padding-block: .8rem .2rem; }
+.diagram strong, .diagram span { display: block; }
+.diagram span { font-size: .9rem; color: #dbe9d9; margin-block-start: .25rem; }
+section.band { border-block-start: 1px solid var(--line); padding-block: clamp(2.4rem, 6vw, 5rem); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-block-start: 1.6rem; }
+.grid article { border-block-start: 2px solid var(--green); padding-block-start: .6rem; }
+.grid h3 { font-size: 1.15rem; margin-block: .5rem; }
+.grid p, .status p { color: var(--muted); }
+.status p { max-width: 65ch; }
+footer { border-block-start: 1px solid var(--line); border-block-end: 0; }
+@media (max-width: 700px) {
+  .hero, .grid { grid-template-columns: 1fr; }
+  .diagram { margin-inline: 0 .6rem; }
+}
