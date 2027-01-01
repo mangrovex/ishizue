@@ -18,3 +18,56 @@ h1,h2,h3,p,ul,ol,figure{margin-block-start:0}h1,h2{font-family:"Mangrovex",syste
 @media(max-width:850px){.doc-layout{grid-template-columns:1fr;gap:1.5rem;padding-top:1.5rem}.toc{position:static;display:flex;flex-wrap:wrap;gap:.7rem 1rem;padding:1rem;border:1px solid var(--line)}.toc strong{width:100%}.hero{grid-template-columns:1fr;padding:3rem 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.wrap{width:calc(100% - 2rem)}.navigation{gap:0 .95rem}.navigation a{font-size:.84rem}.grid{grid-template-columns:1fr}.metric-grid{gap:.6rem}.metric{padding:.8rem}.metric strong{font-size:2rem}.table-scroll table{min-width:520px}.masthead{padding-top:.8rem}.hero{padding-top:2rem}h1{font-size:2.8rem}footer .wrap>a{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Editorial imagery and readable diagrams in both site languages. */
+.photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: .8rem;
+  background: var(--pale);
+}
+.photo img { display: block; width: 100%; height: auto; object-fit: cover; }
+.hero-photo img { aspect-ratio: 5 / 4; }
+.architecture-photo { margin-block: 1.25rem; }
+.architecture-photo img { aspect-ratio: 2.3; }
+.visual-flow { margin: 1.5rem 0 2rem; }
+.visual-flow figcaption { margin-bottom: .75rem; color: var(--green); font-weight: 800; }
+.visual-flow ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.visual-flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  margin: 0;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  border-radius: .45rem;
+  background: var(--pale);
+  line-height: 1.4;
+}
+.visual-flow li span { color: var(--muted); font-size: .9rem; }
+.visual-flow li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .2rem);
+  transform: translateY(-50%);
+  content: "→" / "";
+  color: var(--green);
+}
+@media (max-width: 1000px) {
+  .visual-flow ol { grid-template-columns: 1fr; }
+  .visual-flow li:not(:last-child)::after {
+    top: calc(100% + .1rem);
+    left: 1rem;
+    transform: none;
+    content: "↓" / "";
+  }
+}
