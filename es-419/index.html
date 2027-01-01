@@ -1,24 +1,21 @@
 <!doctype html>
 <html lang="es-419">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ishizue es un proyecto ERP para gestionar datos, aprobaciones y operaciones trazables por empresa.">
-  <title>ishizue · Base ERP para equipos que operan en varias empresas</title>
-  <link rel="alternate" hreflang="en" href="../">
-  <link rel="alternate" hreflang="es-419" href="../es-419/">
-  <link rel="stylesheet" href="../site.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Una plataforma ERP original en Rust, gobernada por metadatos y diseñada para operaciones multiempresa seguras."><meta name="theme-color" content="#13473c">
+<title>Una base sólida para el software empresarial · Ishizue</title>
+<link rel="canonical" href="https://mangrovex.github.io/ishizue/es-419/"><link rel="alternate" hreflang="en" href="https://mangrovex.github.io/ishizue/"><link rel="alternate" hreflang="es-419" href="https://mangrovex.github.io/ishizue/es-419/"><link rel="alternate" hreflang="x-default" href="https://mangrovex.github.io/ishizue/">
+<link rel="stylesheet" href="../site.css">
 </head>
 <body>
-  <header><nav class="wrap"><a class="brand" href="./">ishizue</a><a href="#capabilities">Capacidades</a><a href="#status">Estado del proyecto</a><span class="languages"><a href="../" lang="en" hreflang="en">EN</a><a href="../es-419/" lang="es-419" hreflang="es-419" aria-current="page">ES Latam</a></span></nav></header>
-  <main class="wrap">
-    <section class="hero">
-      <div><h1>Base ERP para equipos que operan en varias empresas</h1><p>ishizue es un proyecto ERP para gestionar datos, aprobaciones y operaciones trazables por empresa.</p><a class="button" href="#capabilities">Explorar el proyecto</a></div>
-      <figure class="diagram"><figcaption>Ejemplo de un flujo de aprobación</figcaption><ol><li><strong>Crea una solicitud</strong><span>Parte de un registro de la empresa a la que tienes acceso.</span></li><li><strong>Revisa la tarea</strong><span>Consulta pendientes y vencimientos para tu rol.</span></li><li><strong>Registra la decisión</strong><span>Aplica la separación de funciones y conserva el registro de auditoría.</span></li></ol></figure>
-    </section>
-    <section class="band" id="capabilities"><h2>Capacidades del núcleo</h2><div class="grid"><article><h3>Datos empresariales</h3><p>Gestiona empresas, sucursales, clientes, proveedores, productos, categorías y unidades.</p></article><article><h3>Tareas y aprobaciones</h3><p>Revisa las tareas de un flujo y abre el registro original con tus permisos vigentes.</p></article><article><h3>Controles operativos</h3><p>Usa acceso por empresa, operaciones con revisión y eventos de auditoría transaccionales.</p></article></div></section>
-    <section class="band status" id="status"><h2>Estado de desarrollo</h2><p>ishizue está en desarrollo. El proyecto actual cubre los datos maestros y el motor de workflow. Inventario, compras y finanzas están previstos. La liberación para producción sigue pendiente.</p></section>
-  </main>
-  <footer><div class="wrap"><span>ishizue</span><a href="https://github.com/mangrovex/ishizue">GitHub</a></div></footer>
+<a class="skip" href="#main">Ir al contenido</a>
+<header><div class="wrap masthead"><a class="brand" href="./">ishizue<span>.</span></a><div class="languages" aria-label="Idioma"><a href="../" lang="en" hreflang="en">EN</a><a href="./" lang="es-419" hreflang="es-419" aria-current="page">ES Latam</a></div></div><nav class="wrap navigation" aria-label="Navegación principal"><a href="./" aria-current="page">Inicio</a><a href="research/">Investigación</a><a href="architecture/">Arquitectura</a><a href="foundation/">Fundación empresarial</a><a href="engineering/">Ingeniería</a><a href="roadmap/">Hoja de ruta</a></nav></header>
+<main class="wrap" id="main">
+<section class="hero"><div><p class="eyebrow">Ingeniería ERP original · Fase 2A</p><h1>Una base sólida para el software empresarial</h1><p>Una plataforma ERP original en Rust, gobernada por metadatos y diseñada para operaciones multiempresa seguras.</p><div class="actions"><a class="button" href="architecture/">Explorar arquitectura</a><a class="button secondary" href="roadmap/">Ver hoja de ruta</a></div></div><figure class="diagram"><figcaption>Arquitectura objetivo y capas del prototipo actual</figcaption><div class="stack"><div class=""><strong>Experiencias</strong><span>React · TypeScript · OIDC</span></div><div class=""><strong>Servicios de aplicación</strong><span>Axum · REST · workflows declarativos</span></div><div class=""><strong>Ishizue Core</strong><span>Registro · dominio tipado · políticas</span></div><div class="bottom"><strong>Datos e integración</strong><span>PostgreSQL · SQLx · RabbitMQ</span></div></div></figure></section>
+<div class="statusline" id="status"><p><strong>Incremento de desarrollo v0.12.0 — no apto para producción.</strong> Pasaron las pruebas Rust, PostgreSQL y OIDC local del gateway. El gate de liberación 1K sigue abierto.</p></div>
+<p>OpenSpec archivó el núcleo experimental, la persistencia PostgreSQL, el registro de metadatos y el gateway como cambios experimentales. El flujo de oportunidad a cotización en CRM pasó las pruebas locales de aislamiento.</p><section class="band" id="capabilities"><h2>Explora Ishizue</h2><div class="grid"><article><h3>Investigación y decisiones</h3><p>Diseño independiente informado por Odoo Community y Axelor Open Platform.</p><a href="research/">Leer documentación →</a></article><article><h3>Arquitectura</h3><p>C4, metadatos, persistencia, workflows y eventos.</p><a href="architecture/">Leer documentación →</a></article><article><h3>Fundación empresarial</h3><p>Empresas, sucursales, terceros, productos y perfiles de país.</p><a href="foundation/">Leer documentación →</a></article><article><h3>Ingeniería y aseguramiento</h3><p>Seguridad, gobierno, pruebas, cadena de suministro y RustRover.</p><a href="engineering/">Leer documentación →</a></article><article><h3>Hoja de ruta</h3><p>Fases 0 a 2A, futuros dominios ERP y puertas de aceptación.</p><a href="roadmap/">Leer documentación →</a></article></div></section>
+<section class="band"><h2>Evidencias verificadas, no promesas</h2><div class="metric-grid"><div class="metric"><strong>9/9</strong><span>Huellas de migraciones · 2A</span></div><div class="metric"><strong>10/10</strong><span>Pruebas Python del gate · 2A</span></div><div class="metric"><strong>78</strong><span>Componentes npm del lock · 2A</span></div><div class="metric"><strong>23/23</strong><span>Pruebas web con mocks · histórico 1K</span></div></div><p>Consulta en la guía de ingeniería la distinción entre validación de fuente, pruebas simuladas y aceptación en ejecución. <a href="engineering/">Revisar evidencias →</a></p></section>
+</main>
+<footer><div class="wrap"><span class="brand-small">ishizue.</span><span>Proyecto ERP original · Documentación hasta la fase 2A</span><a href="https://github.com/mangrovex/ishizue">GitHub</a></div></footer>
 </body>
 </html>

@@ -1,24 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ishizue is an ERP project for company-scoped business data, approvals, and traceable operations.">
-  <title>ishizue · ERP foundations for multi-company teams</title>
-  <link rel="alternate" hreflang="en" href="./">
-  <link rel="alternate" hreflang="es-419" href="./es-419/">
-  <link rel="stylesheet" href="./site.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An original, metadata-driven ERP platform in Rust, designed for secure multi-company operations."><meta name="theme-color" content="#13473c">
+<title>A solid foundation for enterprise software · Ishizue</title>
+<link rel="canonical" href="https://mangrovex.github.io/ishizue/"><link rel="alternate" hreflang="en" href="https://mangrovex.github.io/ishizue/"><link rel="alternate" hreflang="es-419" href="https://mangrovex.github.io/ishizue/es-419/"><link rel="alternate" hreflang="x-default" href="https://mangrovex.github.io/ishizue/">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <header><nav class="wrap"><a class="brand" href="./">ishizue</a><a href="#capabilities">Capabilities</a><a href="#status">Project status</a><span class="languages"><a href="./" lang="en" hreflang="en" aria-current="page">EN</a><a href="./es-419/" lang="es-419" hreflang="es-419">ES Latam</a></span></nav></header>
-  <main class="wrap">
-    <section class="hero">
-      <div><h1>ERP foundations for multi-company teams</h1><p>ishizue is an ERP project for company-scoped business data, approvals, and traceable operations.</p><a class="button" href="#capabilities">Explore the project</a></div>
-      <figure class="diagram"><figcaption>Example approval flow</figcaption><ol><li><strong>Create a request</strong><span>Start from an authorized company record.</span></li><li><strong>Review the task</strong><span>See pending work and deadlines for your role.</span></li><li><strong>Record the decision</strong><span>Apply separation of duties and keep an audit record.</span></li></ol></figure>
-    </section>
-    <section class="band" id="capabilities"><h2>Core capabilities</h2><div class="grid"><article><h3>Business records</h3><p>Manage companies, branches, customers, suppliers, products, categories, and units.</p></article><article><h3>Tasks and approvals</h3><p>Review workflow tasks and open the source record under your current permissions.</p></article><article><h3>Operational controls</h3><p>Use company-scoped access, versioned operations, and transactional audit events.</p></article></div></section>
-    <section class="band status" id="status"><h2>Development status</h2><p>ishizue is in development. The current project covers the business foundation and workflow engine. Inventory, purchasing, and finance are planned. Production release is pending.</p></section>
-  </main>
-  <footer><div class="wrap"><span>ishizue</span><a href="https://github.com/mangrovex/ishizue">GitHub</a></div></footer>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap masthead"><a class="brand" href="./">ishizue<span>.</span></a><div class="languages" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">EN</a><a href="es-419/" lang="es-419" hreflang="es-419">ES Latam</a></div></div><nav class="wrap navigation" aria-label="Main navigation"><a href="./" aria-current="page">Overview</a><a href="research/">Research</a><a href="architecture/">Architecture</a><a href="foundation/">Business foundation</a><a href="engineering/">Engineering</a><a href="roadmap/">Roadmap</a></nav></header>
+<main class="wrap" id="main">
+<section class="hero"><div><p class="eyebrow">Original ERP engineering · Phase 2A</p><h1>A solid foundation for enterprise software</h1><p>An original, metadata-driven ERP platform in Rust, designed for secure multi-company operations.</p><div class="actions"><a class="button" href="architecture/">Explore architecture</a><a class="button secondary" href="roadmap/">View roadmap</a></div></div><figure class="diagram"><figcaption>Target architecture and current prototype layers</figcaption><div class="stack"><div class=""><strong>Experiences</strong><span>React · TypeScript · OIDC</span></div><div class=""><strong>Application services</strong><span>Axum · REST · declarative workflows</span></div><div class=""><strong>Ishizue Core</strong><span>Registry · typed domain · policies</span></div><div class="bottom"><strong>Data & integration</strong><span>PostgreSQL · SQLx · RabbitMQ</span></div></div></figure></section>
+<div class="statusline" id="status"><p><strong>Development snapshot v0.12.0 — not production-ready.</strong> Rust, PostgreSQL and local OIDC gateway tests passed. The 1K release gate remains open.</p></div>
+<p>OpenSpec has archived the kernel spike, PostgreSQL persistence, metadata runtime and API gateway as experimental changes. The CRM opportunity-to-quotation flow passed local isolation tests.</p><section class="band" id="capabilities"><h2>Explore Ishizue</h2><div class="grid"><article><h3>Research & rationale</h3><p>Independent design informed by Odoo Community and Axelor Open Platform.</p><a href="research/">Read documentation →</a></article><article><h3>Architecture</h3><p>C4, metadata, persistence, workflows and events.</p><a href="architecture/">Read documentation →</a></article><article><h3>Business foundation</h3><p>Companies, branches, partners, products and country profiles.</p><a href="foundation/">Read documentation →</a></article><article><h3>Engineering & assurance</h3><p>Security, governance, tests, supply chain and RustRover.</p><a href="engineering/">Read documentation →</a></article><article><h3>Roadmap</h3><p>Phase 0 through 2A, with future ERP domains and acceptance gates.</p><a href="roadmap/">Read documentation →</a></article></div></section>
+<section class="band"><h2>Verified evidence, not promises</h2><div class="metric-grid"><div class="metric"><strong>9/9</strong><span>Migration checksums · 2A</span></div><div class="metric"><strong>10/10</strong><span>Python gate tests · 2A</span></div><div class="metric"><strong>78</strong><span>npm lock components · 2A</span></div><div class="metric"><strong>23/23</strong><span>Mock browser tests · historical 1K</span></div></div><p>See the distinction between source validation, simulated checks and runtime acceptance in the engineering guide. <a href="engineering/">Review evidence →</a></p></section>
+</main>
+<footer><div class="wrap"><span class="brand-small">ishizue.</span><span>Original ERP engineering project · Documentation through phase 2A</span><a href="https://github.com/mangrovex/ishizue">GitHub</a></div></footer>
 </body>
 </html>
