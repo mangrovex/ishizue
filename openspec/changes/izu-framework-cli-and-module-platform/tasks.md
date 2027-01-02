@@ -12,12 +12,12 @@
 - [x] 2.3 Reusar el compilador para `module validate`, `module plan --write-lock` y `module plan --locked`. Probar sin red la igualdad entre permutaciones y el rechazo de ciclos, lock obsoleto y contenido alterado.
 - [x] 2.4 Implementar `module pack --locked` con inventario, licencia y avisos. Verificar dos artefactos idénticos y rechazo de rutas externas y contenido excluido.
 - [x] 2.5 Añadir un ejemplo comunitario, documentar los comandos y ejecutar el recorrido completo en macOS ARM64 sin servicios de release.
-- [ ] 2.6 Ejecutar en CI alojada la matriz Linux ARM64 y x86-64 ya configurada para el ejemplo y registrar ambas conclusiones.
+- [x] 2.6 Ejecutar en CI alojada la matriz Linux ARM64 y x86-64 ya configurada para el ejemplo y registrar ambas conclusiones.
 
 ## 3. Transición de repositorio
 
-- [ ] 3.1 Trasladar el directorio del CLI a `apps/izu` conservando el binario y los consumidores mediante una transición explícita. Verificar Cargo, comandos históricos, RustRover y CI desde un checkout limpio.
-- [ ] 3.2 Crear `modules/community/` con el primer ejemplo empresarial y conectar el contrato al piloto CRM. Verificar ejecución abierta independiente del catálogo privado y paridad de los fixtures existentes.
+- [x] 3.1 Trasladar el directorio del CLI a `apps/izu` conservando el binario y los consumidores mediante una transición explícita. Verificar Cargo, comandos históricos, RustRover y CI desde un checkout limpio.
+- [x] 3.2 Crear `modules/community/` con el primer ejemplo empresarial y conectar el contrato al piloto CRM. Verificar ejecución abierta independiente del catálogo privado y paridad de los fixtures existentes.
 - [ ] 3.3 Ejecutar una prueba acumulada de aislamiento y reversión en un laboratorio nuevo. Verificar hashes de migraciones, Compose y los resultados pendientes de 1K sin reutilizar evidencia.
 
 ## 4. Activación y distribución gobernadas

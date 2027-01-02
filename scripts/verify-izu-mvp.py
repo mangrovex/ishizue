@@ -157,6 +157,20 @@ def verify(root):
     call("module", "pack", "example.sales", "--locked", "--out", root / "sales-demo.tar", cwd=example)
     print("PASS: community sales example")
 
+    catalog = root / "community-crm"
+    (catalog / "modules").mkdir(parents=True)
+    sales = catalog / "modules/sales.core"
+    shutil.copytree(ROOT / "modules/sales.core", sales)
+    shutil.copyfile(ROOT / "LICENSE", sales / "LICENSE")
+    (sales / "NOTICE").write_text("Dependencia interna de Ishizue para este laboratorio.\n")
+    shutil.copytree(ROOT / "modules/community/crm.opportunity", catalog / "modules/crm.opportunity")
+    project(catalog, ["modules/crm.opportunity", "modules/sales.core"])
+    plan = call("module", "plan", "--write-lock", cwd=catalog)
+    assert plan["lock"]["order"] == ["sales.core", "crm.opportunity"]
+    call("module", "pack", "crm.opportunity", "--locked", "--out", root / "crm.tar", cwd=catalog)
+    print("PASS: community CRM and its open dependency")
+
+
 
 with tempfile.TemporaryDirectory(prefix="izu-mvp-", dir=os.environ.get("IZU_TEST_TMPDIR")) as directory:
     verify(Path(directory))

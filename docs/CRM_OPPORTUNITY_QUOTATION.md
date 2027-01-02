@@ -28,3 +28,13 @@ En un laboratorio nuevo, Chromium autenticó un vendedor mediante Authorization 
 ## Acta de cierre experimental · 1 de enero de 2027
 
 La persona solicitante aprobó el cierre experimental de `crm-opportunity-quotation` y aceptó los riesgos documentados. La aprobación autoriza sincronizar su especificación y archivarla después de 2A. La aceptación con el IdP objetivo y las verificaciones de liberación permanecen en el [gate 1K](../openspec/changes/verification-release-readiness/tasks.md).
+
+## Módulo comunitario de izu
+
+El módulo MIT [crm.opportunity](../modules/community/crm.opportunity/module.toml) describe el modelo del piloto y vincula `quotation_id` con `sales.quotation`. Declara `sales.core` como dependencia abierta. El gateway ofrece el descriptor mediante el endpoint de metadatos cuando el módulo está en la generación activa del tenant. El descriptor habilita descubrimiento de metadatos. Las operaciones de creación y conversión siguen usando el servicio CRM tipado, con su autorización y transacciones existentes.
+
+```sh
+cargo run --locked -p arum-meta-cli -- plan modules/sales.core modules/community/crm.opportunity
+```
+
+El verificador del MVP empaqueta la composición en un directorio desechable. Añade LICENSE y NOTICE a una copia local de `sales.core` para el empaquetado, conservando el fixture original. La activación usada para la prueba es la del laboratorio sintético del CLI.

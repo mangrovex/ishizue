@@ -82,7 +82,7 @@ async fn approve(State(a):State<Shared>,Extension(p):Extension<Principal>,Path((
     let o=a.store.approve(p,scope(t,c)?,id,b.expected_revision,key).await?;
     Ok(Json(json!({"id":o.id,"quotation_id":o.quotation_id,"total_minor":o.total_minor,"currency":"USD"})))
 }
-const PUBLIC_MODELS:[&str;2]=["sales.quotation","sales.order"];
+const PUBLIC_MODELS:[&str;3]=["sales.quotation","sales.order","crm.opportunity"];
 async fn snapshot(a:&App,p:Principal,s:Scope)->Result<(i64,i64,Snapshot),ApiError>{
     let (g,r,hash,value)=a.store.active_metadata(p,s).await?;
     let fail=||ApiError(StatusCode::SERVICE_UNAVAILABLE,"Registry unavailable");
@@ -285,6 +285,25 @@ mod tests {
         assert_eq!(call(&r,"PATCH",&item,Some("supervisor"),&edit,None).await,StatusCode::OK);
         assert_eq!(call(&r,"PATCH",&item,Some("supervisor"),&edit,None).await,StatusCode::CONFLICT);
         assert_eq!(call(&r,"GET","/api/v1/tenants/1/companies/1/foundation/countries",Some("viewer"),"",None).await,StatusCode::OK);
+    }
+
+    #[tokio::test]
+    #[ignore = "requires a fresh CRM lab with the community metadata published for tenant 1"]
+    async fn community_crm_metadata() {
+        let app = Arc::new(App {
+            store: PgStore::connect(&std::env::var("ARUM_APP_URL").unwrap(), 2).await.unwrap(),
+            verifier: RwLock::new(oidc::fixtures::verifier()),
+        });
+        let router = router(app);
+        let model = "/api/v1/tenants/1/companies/1/metadata/models/crm.opportunity";
+        assert_eq!(
+            call(&router, "GET", model, Some("seller"), "", None).await,
+            StatusCode::OK
+        );
+        assert_eq!(
+            call(&router, "GET", &model.replace("tenants/1", "tenants/2"), Some("seller"), "", None).await,
+            StatusCode::FORBIDDEN
+        );
     }
 
     #[tokio::test]

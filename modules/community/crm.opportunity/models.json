@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "crm.opportunity",
+      "fields": [
+        {"id": "title", "kind": "text", "required": true},
+        {"id": "customer_id", "kind": "integer", "required": true},
+        {"id": "product_id", "kind": "integer", "required": true},
+        {"id": "quantity", "kind": "integer", "required": true},
+        {"id": "unit_price_minor", "kind": "money_minor", "required": true},
+        {"id": "revision", "kind": "integer", "required": true},
+        {"id": "quotation_id", "kind": "relation", "target": "sales.quotation"}
+      ]
+    }
+  ]
+}

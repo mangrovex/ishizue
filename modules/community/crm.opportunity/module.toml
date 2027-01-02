@@ -1,0 +1,7 @@
+id = "crm.opportunity"
+version = "0.1.0"
+kernel = ">=0.3.0, <0.4.0"
+schema_version = 1
+
+[dependencies]
+"sales.core" = ">=0.1.0, <0.2.0"
