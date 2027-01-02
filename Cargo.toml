@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/arum-registry", "crates/arum-kernel", "apps/arum-demo", "crates/arum-persistence", "crates/arum-metadata", "apps/arum-meta-cli", "apps/arum-api", "crates/arum-declarative", "crates/arum-workflow", "apps/arum-integration","crates/arum-ops","crates/arum-security","apps/arum-governance","crates/arum-foundation", "crates/arum-postgres"]
+members = ["crates/arum-registry", "crates/arum-kernel", "apps/arum-demo", "crates/arum-persistence", "crates/arum-metadata", "apps/izu", "apps/arum-api", "crates/arum-declarative", "crates/arum-workflow", "apps/arum-integration","crates/arum-ops","crates/arum-security","apps/arum-governance","crates/arum-foundation", "crates/arum-postgres"]
 resolver = "2"
 
 [workspace.package]
