@@ -80,8 +80,12 @@ fn read_file(path:&Path)->Result<String,Error> {
 pub fn load(dir:&Path)->Result<Package,Error> {
     let meta=fs::symlink_metadata(dir).map_err(|_|Error::Io)?;
     if !meta.is_dir() || meta.file_type().is_symlink() {return Err(Error::Io);}
-    let manifest=toml::from_str(&read_file(&dir.join("module.toml"))?).map_err(|_|Error::Parse)?;
-    let definition=serde_json::from_str(&read_file(&dir.join("models.json"))?).map_err(|_|Error::Parse)?;
+    parse(&read_file(&dir.join("module.toml"))?, &read_file(&dir.join("models.json"))?)
+}
+/// Parse the same descriptor bytes that a caller has read and inventoried.
+pub fn parse(manifest: &str, definition: &str) -> Result<Package, Error> {
+    let manifest = toml::from_str(manifest).map_err(|_| Error::Parse)?;
+    let definition = serde_json::from_str(definition).map_err(|_| Error::Parse)?;
     Ok(Package{manifest,definition})
 }
 fn field_check(f:&Field)->Result<(),Error>{

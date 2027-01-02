@@ -173,10 +173,14 @@ dependencies = [
 name = "arum-meta-cli"
 version = "0.3.0"
 dependencies = [
+ "arum-declarative",
  "arum-metadata",
  "arum-security",
+ "rustix",
  "semver",
+ "serde",
  "serde_json",
+ "sha2",
  "tokio",
 ]
 

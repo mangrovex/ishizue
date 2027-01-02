@@ -1,5 +1,7 @@
 # Hoja de ruta funcional de ishizue
 
+La [hoja de ruta de izu](ROADMAP_IZU.md) define el orden propuesto de plataforma, CLI y distribución. Esta página conserva el inventario funcional y los escenarios por dominio.
+
 **Estado:** propuesta para revisión. La Fase 2A ya aporta maestros empresariales, cotizaciones y pedidos básicos, workflow, gobierno, auditoría e integración transaccional. Esta hoja de ruta toma el comportamiento público de ERPForAll como referencia para requisitos propios de ishizue. Los identificadores de su catálogo sirven para rastrear cobertura funcional. [Catálogo de módulos](https://github.com/IndoERP/ERPForAll/blob/main/addons/README.md) · [Flujos públicos de referencia](https://github.com/IndoERP/ERPForAll#what-works-today)
 
 ## Orden de entrega y criterios de aceptación
